@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Marck Script", cursive;
+  --font-elegant: "Pinyon Script", cursive;
+  --font-sans: "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-800;
+    background: linear-gradient(135deg, #fff5f8 0%, #f3e8ff 100%);
+    min-height: 100vh;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+}
+
+.text-gold {
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fcf6ba, #aa771c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  @apply px-8 py-4 rounded-full text-white font-semibold text-lg transition-all duration-300 shadow-lg active:scale-95;
+  background: linear-gradient(135deg, #ff85a2 0%, #d4a5ff 100%);
+}
+
+.btn-primary:hover {
+  @apply shadow-xl brightness-110;
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
